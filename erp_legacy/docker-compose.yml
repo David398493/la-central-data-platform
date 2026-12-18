@@ -1,0 +1,27 @@
+# Legacy ERP for Abarrotes La Central (simulated).
+# Port 5433 on the host, so it doesn't collide with a local PostgreSQL on 5432.
+services:
+  erp-db:
+    image: postgres:16
+    container_name: lacentral-erp
+    environment:
+      POSTGRES_DB: ${ERP_DB:-erp_lacentral}
+      POSTGRES_USER: ${ERP_ADMIN_USER:-erp_admin}
+      POSTGRES_PASSWORD: ${ERP_ADMIN_PASSWORD:?Set ERP_ADMIN_PASSWORD in .env}
+      ETL_READER_PASSWORD: ${ETL_READER_PASSWORD:?Set ETL_READER_PASSWORD in .env}
+      TZ: America/Mexico_City
+      PGTZ: America/Mexico_City
+    ports:
+      - "${ERP_PORT:-5433}:5432"
+    volumes:
+      - erp_data:/var/lib/postgresql/data
+      # Scripts in this folder run once, the first time the volume is created.
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  erp_data:

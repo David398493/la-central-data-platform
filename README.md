@@ -52,7 +52,7 @@ Each ticket is one concept. Each one has its own page in `docs/`, its own Git ta
 | Ticket | Topic | Key concept | Status |
 |---|---|---|---|
 | DATA-001 | Kickoff and architecture | Requirements, data flow, design decisions | ✅ |
-| DATA-002 | Stand up the legacy ERP | PostgreSQL in Docker, simulated data with Python | ⬜ |
+| DATA-002 | Stand up the legacy ERP | PostgreSQL in Docker, simulated data with Python | ✅ |
 | DATA-003 | Prepare Snowflake | Roles, warehouses, resource monitors | ⬜ |
 | DATA-004 | Extraction | Incremental loads by last-updated timestamp, Parquet | ⬜ |
 | DATA-005 | Load into Snowflake | Stages, `COPY INTO`, RAW layer | ⬜ |
