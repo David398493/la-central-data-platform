@@ -1,0 +1,23 @@
+# Credentials: never committed
+.env
+profiles.yml
+*.pem
+*.p8
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# Locally generated data
+*.parquet
+data/
+
+# OS
+.DS_Store
+Thumbs.db
